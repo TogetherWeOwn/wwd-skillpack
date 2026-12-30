@@ -4,8 +4,8 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
-    branches: [main, sync-advisors]
-    paths: ['.github/sync-advisors.sh', '.github/workflows/sync.yml']
+    branches: [main, sync-advisors, sync-family]
+    paths: ['.github/family.py', 'skills/wwd/SKILL.md', '.github/sync-advisors.sh', '.github/workflows/sync.yml']
 
 concurrency: sync-advisors
 permissions:
@@ -31,13 +31,16 @@ jobs:
           export GIT_AUTHOR_EMAIL=test@example.org GIT_COMMITTER_EMAIL=test@example.org
           git mv skills/wwpd/SKILL.md skills/wwpd/stale.md
           echo stale >> skills/wwdd/references/data-principles.md
+          echo stale >> skills/wwd/SKILL.md
           git commit -qam 'Simulate an older copy'
           bash .github/sync-advisors.sh "$source_commit"
           git commit -qm 'Update copies'
+          git show HEAD:skills/wwd/SKILL.md | grep -Fx '### WW*D Advisory Family'
+          if git show HEAD:skills/wwd/SKILL.md | grep -E 'analytics-verify|^stale$'; then exit 1; fi
           test ! "$(git ls-files skills/wwpd/stale.md)"
           bash .github/sync-advisors.sh "$source_commit"
           git diff --cached --exit-code
-      - name: Compare and stage the three advisors
+      - name: Compare and stage the advisors and family guide
         run: bash .github/sync-advisors.sh FETCH_HEAD
       - name: Publish changes on main
         if: github.ref == 'refs/heads/main'

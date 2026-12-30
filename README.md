@@ -18,8 +18,8 @@ For example, ask `/wwd Should we automate this weekly report if sales and financ
 
 ## Source
 
-[GitHub Actions](https://github.com/TogetherWeOwn/wwd-skillpack/actions/workflows/sync.yml) checks bootstrap main at 17 minutes past each hour. It commits changes to the three advisor directories and the wwpd notices together. It leaves the local wwd guide and installed copies alone. Run the workflow manually to check now. Disable it in Actions to pause updates.
+[GitHub Actions](https://github.com/TogetherWeOwn/wwd-skillpack/actions/workflows/sync.yml) checks bootstrap main at 17 minutes past each hour. It updates the three advisors, the wwpd notices, and the wwd guide together. Installed copies stay unchanged. Run the workflow manually to check now. Disable it in Actions to pause updates.
 
-The three advisors and all their references are unchanged copies of `plugins/<name>/skills/<name>/` in [Dave Kim's bootstrap at 471b10b](https://github.com/davekim917/bootstrap/tree/471b10b5919c4af0691797d67b0cdd7ee5cca8c4/plugins). TogetherWeOwn added wwd based on the [family guide](https://github.com/davekim917/bootstrap/blob/471b10b5919c4af0691797d67b0cdd7ee5cca8c4/README.md#wwd-advisory-family).
+The three advisors and all their references are unchanged copies of `plugins/<name>/skills/<name>/` in [Dave Kim's bootstrap at 471b10b](https://github.com/davekim917/bootstrap/tree/471b10b5919c4af0691797d67b0cdd7ee5cca8c4/plugins). The wwd body reproduces the [family guide](https://github.com/davekim917/bootstrap/blob/471b10b5919c4af0691797d67b0cdd7ee5cca8c4/README.md#wwd-advisory-family) verbatim except for the clause about analytics-verify, which this pack omits.
 
 See the [MIT license](LICENSE), [upstream notice](NOTICE.md), and [pstack license](LICENSE-PSTACK).
