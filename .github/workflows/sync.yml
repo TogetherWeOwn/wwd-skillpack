@@ -1,0 +1,52 @@
+name: Sync WW*D advisors
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, sync-advisors]
+    paths: ['.github/sync-advisors.sh', '.github/workflows/sync.yml']
+
+concurrency: sync-advisors
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Fetch one upstream revision
+        run: git fetch --no-tags --depth=1 https://github.com/davekim917/bootstrap.git refs/heads/main
+      - name: Test replacement and repeat runs in a temporary clone
+        if: github.event_name == 'push'
+        run: |
+          source_commit=$(git rev-parse FETCH_HEAD)
+          git clone -q --shared . "$RUNNER_TEMP/test"
+          cd "$RUNNER_TEMP/test"
+          git config user.name test
+          git config user.email test@example.org
+          git mv skills/wwpd/SKILL.md skills/wwpd/stale.md
+          echo stale >> skills/wwdd/references/data-principles.md
+          git commit -qam 'Simulate an older copy'
+          bash .github/sync-advisors.sh "$source_commit"
+          git commit -qm 'Update copies'
+          test ! "$(git ls-files skills/wwpd/stale.md)"
+          bash .github/sync-advisors.sh "$source_commit"
+          git diff --cached --exit-code
+      - name: Compare and stage the three advisors
+        run: bash .github/sync-advisors.sh FETCH_HEAD
+      - name: Publish changes on main
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync WW*D advisors from davekim917/bootstrap@$(git rev-parse FETCH_HEAD)"
+          gh auth setup-git
+          git push origin HEAD:main
