@@ -1,0 +1,39 @@
+name: Feature request
+description: Propose a new capability or improvement
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For suspected vulnerabilities or accidental disclosures, [report privately](https://github.com/TogetherWeOwn/wwd-skillpack/security/advisories/new).
+        Keep details out of this form. Omit personal information from paths, screenshots, and logs.
+
+        Thanks for proposing an improvement. Describe the problem first — a good proposal
+        can be accepted on the strength of its motivation alone.
+
+        Do not include credentials, secrets, or tokens (even redacted fragments),
+        customer data, or internal references.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem does this solve, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should change? Sketch the shape, not the full implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches and why they fit worse.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, related issues, or prior art.
