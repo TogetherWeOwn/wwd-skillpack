@@ -1,0 +1,16 @@
+name: Question
+description: Ask a question about using or contributing to the skillpack
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues and pull requests first.
+        Do not include credentials, secrets, or tokens (even redacted fragments),
+        customer data, or internal references.
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know?
+    validations:
+      required: true

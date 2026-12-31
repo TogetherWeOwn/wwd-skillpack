@@ -3,7 +3,8 @@
 ## Supported versions
 
 Only the latest release is supported. Fixes land in a new release; older
-releases are not patched.
+releases are not patched. If there is no release yet, include the exact affected
+commit SHA in your private report.
 
 ## Reporting a vulnerability
 

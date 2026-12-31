@@ -7,11 +7,9 @@ body:
       value: |
         Thanks for taking the time to file a bug. Fill out the sections below so it can be reproduced and triaged quickly.
 
-        > **Privacy notice:** fields below accept logs or config output that may contain
-        > personally identifiable information (PII) — usernames in file paths, API keys,
-        > tokens, or company names. Before pasting: review for sensitive data, redact
-        > usernames, paths and keys, and **never paste a live credential**. If you pasted one
-        > by accident, say so in the report so it can be rotated.
+        Review logs and other material for personal information before posting.
+        Do not include credentials, secrets, or tokens (even redacted fragments),
+        customer data, or internal references.
   - type: checkboxes
     id: preflight
     attributes:
@@ -19,7 +17,7 @@ body:
       options:
         - label: I searched existing open and closed issues and this is not a duplicate.
           required: true
-        - label: I can reproduce on the latest `main`.
+        - label: I can reproduce on the latest supported release or main.
           required: true
   - type: textarea
     id: what-happened
@@ -62,7 +60,7 @@ body:
     id: logs
     attributes:
       label: Relevant logs or output
-      description: Error messages or command output as a code block. Redact PII first; never paste tokens.
+      description: Error messages or command output as a code block. Remove personal information. Exclude credentials, secrets, and tokens (even redacted fragments), customer data, and internal references.
       render: shell
   - type: textarea
     id: context
@@ -74,5 +72,5 @@ body:
     attributes:
       label: Privacy checklist
       options:
-        - label: I reviewed all pasted output for PII and redacted where necessary. No live credential is included.
+        - label: I checked that this report excludes credentials, secrets, and tokens (even redacted fragments), customer data, and internal references.
           required: true
