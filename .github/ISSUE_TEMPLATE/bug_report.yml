@@ -5,6 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
+        For suspected vulnerabilities or accidental disclosures, [report privately](https://github.com/TogetherWeOwn/wwd-skillpack/security/advisories/new).
+        Keep details out of this form. Omit personal information from paths, screenshots, and logs.
+
         Thanks for taking the time to file a bug. Fill out the sections below so it can be reproduced and triaged quickly.
 
         Review logs and other material for personal information before posting.
